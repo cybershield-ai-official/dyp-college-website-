@@ -247,13 +247,13 @@ footer{background:var(--footer-bg);color:var(--footer-ink);padding:var(--space-1
 .fgrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:var(--space-8)}
 footer h3{color:var(--on-brand);font-size:18px}footer ul{list-style:none;padding:0;margin:0;display:grid;gap:var(--space-2)}footer a{text-decoration:none;transition:color var(--dur-fast)}footer a:hover{color:var(--accent)}
 .copy{border-top:1px solid rgb(255 255 255/.15);margin-top:var(--space-8);padding-top:var(--space-5);font-size:13px;text-align:center}
-.totop{position:fixed;right:var(--space-5);bottom:88px;width:48px;height:48px;border-radius:50%;border:0;background:var(--accent-fill);color:var(--on-brand);font-size:22px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity var(--dur-base)}
+.totop{position:fixed;right:var(--space-5);bottom:152px;width:48px;height:48px;border-radius:50%;border:0;background:var(--accent-fill);color:var(--on-brand);font-size:22px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity var(--dur-base)}
 .totop.show{opacity:1;pointer-events:auto}
 @media(max-width:720px){.fgrid{grid-template-columns:1fr}}
 
 /* ---------- Admission Assistant (chat) ---------- */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.as-launch{position:fixed;right:var(--space-5);bottom:var(--space-5);z-index:90;display:flex;align-items:center;gap:var(--space-2);min-height:52px;padding:0 var(--space-5) 0 var(--space-4);border:0;border-radius:var(--radius-pill);background:var(--brand);color:var(--on-brand);font:600 15px var(--font-body);cursor:pointer;box-shadow:var(--shadow-lift);transition:background-color var(--dur-fast),transform var(--dur-fast)}
+.as-launch{position:fixed;right:var(--space-5);bottom:84px; /* sits above the host's "Powered by Netlify" badge */z-index:90;display:flex;align-items:center;gap:var(--space-2);min-height:52px;padding:0 var(--space-5) 0 var(--space-4);border:0;border-radius:var(--radius-pill);background:var(--brand);color:var(--on-brand);font:600 15px var(--font-body);cursor:pointer;box-shadow:var(--shadow-lift);transition:background-color var(--dur-fast),transform var(--dur-fast)}
 .as-launch:hover{background:var(--accent-fill)}.as-launch:active{transform:scale(.97)}
 .as-launch svg,.as-form svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .as-panel{padding:0;position:fixed;right:var(--space-5);bottom:var(--space-5);z-index:120;width:min(400px,calc(100vw - 32px));height:min(620px,calc(100dvh - 40px));display:flex;flex-direction:column;background:var(--surface-card);border:1px solid var(--line);border-radius:var(--radius-xl);box-shadow:0 24px 60px rgb(0 0 0/.25);overflow:hidden;animation:asIn var(--dur-base) var(--ease-out)}
