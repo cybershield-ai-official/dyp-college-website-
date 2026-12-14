@@ -299,7 +299,9 @@ footer h3{color:var(--on-brand);font-size:18px}footer ul{list-style:none;padding
 /* ---------- Background design ----------
    Decorative layers sit behind content (z-index:-1 inside an isolated section),
    stay faint so text contrast is unchanged, and adapt to dark mode through tokens. */
-section:not(.as-panel){position:relative;isolation:isolate}
+section:not(.as-panel){position:relative;isolation:isolate;overflow-x:clip}
+html{overflow-x:clip}
+#activities{overflow:hidden} /* keeps the corner rings inside the band, so phones don't widen the page */
 
 /* Hero: drifting colour glows over the photo, and a curved edge into the stats band */
 .hero{overflow:hidden;padding-bottom:calc(var(--space-18) + 40px)}
