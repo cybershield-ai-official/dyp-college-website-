@@ -480,7 +480,7 @@ section > .wrap{position:relative;z-index:1}
 .stats span{margin-top:var(--space-3)}
 
 /* ---------- 7. Shimmer on the main buttons ---------- */
-.btn.b1,.btn.send,.as-launch{position:relative;overflow:hidden;isolation:isolate}
+.btn.b1,.btn.send{position:relative;overflow:hidden;isolation:isolate}
 .btn.b1::after,.btn.send::after,.as-launch::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
  background:linear-gradient(115deg,transparent 30%,rgb(255 255 255/.45) 50%,transparent 70%);transform:translateX(-120%);animation:shimmer 4.5s ease-in-out infinite}
 .btn.b1::after{background:linear-gradient(115deg,transparent 30%,color-mix(in srgb,var(--brand) 22%,transparent) 50%,transparent 70%)}
@@ -641,3 +641,9 @@ main img,.lb img{filter:sepia(.07) saturate(.94) contrast(1.04)}
  .ach .has-photo > :not(img){margin-inline:0}
  .ach .ach-feature img{width:120px;height:120px;aspect-ratio:auto}
 }
+
+/* Admission Assistant: always on screen, bottom-left, from the first view */
+.as-launch{position:fixed!important;left:var(--space-5);right:auto;bottom:var(--space-5);z-index:95}
+.as-panel{left:var(--space-5);right:auto}
+@media(max-width:760px){.as-launch{left:var(--space-4);bottom:var(--space-4)}}
+@media(max-width:600px){.as-panel{left:var(--space-2);right:var(--space-2)}}
