@@ -611,7 +611,7 @@ for(const [id, kind, col, size, pos, d, hideSm] of shapes){
  document.getElementById(id).appendChild(el);
 }
 // Stat rings: a gradient ring draws around each number when the stats scroll into view
-document.querySelector('.stats').insertAdjacentHTML('afterbegin','<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a1630"/><stop offset="1" stop-color="#0fa3a3"/></linearGradient></defs></svg>');
+document.querySelector('.stats').insertAdjacentHTML('afterbegin','<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a1630"/><stop offset="1" stop-color="#c9a227"/></linearGradient></defs></svg>');
 document.querySelectorAll('.stats .wrap > div').forEach(d => d.insertAdjacentHTML('afterbegin','<svg class="stat-ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52"/><circle class="arc" cx="60" cy="60" r="52"/></svg>'));
 const ringObs = new IntersectionObserver(items => items.forEach(i => { if(i.isIntersecting){ i.target.querySelectorAll('.stat-ring').forEach((r,k) => setTimeout(() => r.classList.add('drawn'), k*200)); ringObs.unobserve(i.target); } }), {threshold:.4});
 ringObs.observe(document.querySelector('.stats'));

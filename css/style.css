@@ -550,3 +550,94 @@ footer li a{display:inline-block;padding:6px 0;min-height:32px}
 .glance .btn.small{padding:0 var(--space-5);font-size:14px}
 .shape.ring{display:none}
 #e5:empty{display:none}
+
+/* =====================================================================
+   VISUAL IDENTITY v2: maroon, cream and gold, one serif, one motif (the gate arch)
+   Overrides earlier decoration layers; content and features are unchanged.
+   ===================================================================== */
+:root{
+ --accent:#c9a227;--accent-fill:#8a6a12;--accent-text:light-dark(#86640f,#e3c46a);
+ --gold-line:light-dark(#c9a227,#d9b54a);
+ --surface-soft:light-dark(#faf5ee,#22121a);--line:light-dark(#eadfd6,#3a2229);
+ --font-display:"DM Serif Display",Georgia,"Times New Roman",serif;
+ --radius-sm:6px;--radius-md:8px;--radius-lg:10px;--radius-xl:12px;
+ --shadow-lift:0 16px 36px rgb(60 10 24/.14);
+}
+html{font-synthesis:none}
+h1,h2{font-family:var(--font-display);font-weight:400;letter-spacing:-.005em}
+h2{font-size:clamp(32px,4.2vw,46px);line-height:1.08}
+h3{font-family:var(--font-body);font-weight:700;letter-spacing:-.01em}
+.hero h1{font-size:clamp(38px,6vw,66px);line-height:1.02;font-weight:400}
+.stats strong,.person.team strong,.qresult h4,.ach .big{font-weight:400!important}
+.logo > span:last-child{font-family:var(--font-display);font-weight:400;font-size:19px;letter-spacing:.005em}
+
+/* Shield monogram */
+.crest{width:42px;height:48px;border-radius:6px 6px 50% 50%/6px 6px 38% 38%;background:var(--brand);color:#f3dfa0;
+ font:400 16px/1 var(--font-display);letter-spacing:.02em;box-shadow:inset 0 0 0 2px #c9a227,inset 0 0 0 4px var(--brand);padding-bottom:4px}
+
+/* ---- Remove the mixed effects: waves, shapes, dot grids, glows, rings, shimmer, gradient borders, heading badges ---- */
+.wave,.shape,.h-ico{display:none!important}
+#streams,#events,#activities{padding-block:var(--space-18)}
+@media(max-width:600px){#streams,#events,#activities{padding-block:var(--space-12)}}
+#about::before,#achieve::before,#contact::before,#infra::before,#gallery::before,#streams::before,#events::before,#activities::before,#activities::after{content:none}
+.btn.b1::after,.btn.send::after,.as-launch::after{content:none}
+.fac div:hover,.ach article:hover,.ev:hover,.vm div:hover,.stream:hover{background:var(--surface-card);border-color:var(--gold-line);transform:translateY(-4px);box-shadow:var(--shadow-lift)}
+footer::before{background:var(--gold-line);height:3px}
+
+/* ---- The signature motif: a gold rule with the campus-gate arch ---- */
+section h2::after{width:150px;height:18px;margin-top:var(--space-4);
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 18' fill='none' stroke='%23c9a227' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M1 16H40M40 16V10a14 10 0 0 1 28 0v6M68 16H149'/%3E%3Cpath d='M47 16v-5a7 6 0 0 1 14 0v5'/%3E%3Ccircle cx='54' cy='2.5' r='1.6' fill='%23c9a227'/%3E%3C/svg%3E") left center/contain no-repeat}
+#activities h2::after{filter:brightness(1.25)}
+.h-anim .hl::after{background:linear-gradient(90deg,#c9a227,#e9cf7a);height:.12em;bottom:.02em}
+/* Hero: the photo carries the page; a large gold gate-arch outline frames it */
+.hero{background:linear-gradient(90deg,rgb(58 8 22/.92) 0%,rgb(90 15 34/.74) 42%,rgb(90 15 34/.12) 78%),url(../images/campus.jpg) center 60%/cover no-repeat}
+.hero::before{content:"";inset:auto 7% 0 auto;width:min(30vw,380px);height:min(62vh,500px);background:none;animation:none;
+ border:1.5px solid rgb(233 207 122/.75);border-bottom:0;border-radius:999px 999px 0 0;box-shadow:inset 0 0 0 12px transparent,inset 0 0 0 13.5px rgb(233 207 122/.35)}
+.hero::after{background:var(--surface-soft)}
+.hero .tag{background:rgb(255 255 255/.1);border:1px solid rgb(233 207 122/.55);color:#f6e7bd;letter-spacing:.06em;text-transform:uppercase;font-size:12px}
+@media(max-width:820px){.hero::before{display:none}.hero{background:linear-gradient(rgb(58 8 22/.9),rgb(90 15 34/.72)),url(../images/campus.jpg) center/cover no-repeat}}
+.b1{color:var(--brand)}
+.b1:hover{background:#e9cf7a;color:#3a0816}
+
+/* ---- One photo grade for every photograph, so they read as one set ---- */
+main img,.lb img{filter:sepia(.07) saturate(.94) contrast(1.04)}
+
+/* ---- Photo-led campus mosaic (infrastructure) ---- */
+.mosaic{display:grid;grid-template-columns:1.5fr 1fr;grid-template-rows:1fr 1fr;gap:var(--space-4);margin:0 0 var(--space-8);height:min(56vw,520px)}
+.mosaic figure{margin:0;position:relative;overflow:hidden;border-radius:var(--radius-lg)}
+.mosaic figure:first-child{grid-row:span 2}
+.mosaic img{width:100%;height:100%;object-fit:cover;transition:transform var(--dur-slow) var(--ease-out)}
+.mosaic figure:hover img{transform:scale(1.04)}
+.mosaic figcaption{position:absolute;left:0;right:0;bottom:0;padding:var(--space-8) var(--space-5) var(--space-4);color:#fff;font-weight:600;font-size:15px;background:linear-gradient(transparent,rgb(30 6 14/.82))}
+.mosaic figcaption b{display:block;font:400 22px/1.1 var(--font-display)}
+@media(max-width:700px){.mosaic{grid-template-columns:1fr 1fr;grid-template-rows:auto auto;height:auto}.mosaic figure:first-child{grid-column:span 2;grid-row:auto;aspect-ratio:4/3}.mosaic figure{aspect-ratio:1/1}}
+
+/* ---- Photo-led achievement cards ---- */
+.ach .has-photo{padding:0 0 var(--space-6);display:flex;flex-direction:column}
+.ach .has-photo .avatar{position:static;width:100%;height:auto;aspect-ratio:4/3;border-radius:0;border:0;box-shadow:none;object-position:center 22%;margin-bottom:var(--space-5)}
+.ach .has-photo > :not(img){margin-inline:var(--space-6)}
+.ach .has-photo h3,.ach .has-photo .big{padding-right:0}
+.ach article:not(.has-photo):not(.ach-feature){background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
+.ach article:not(.has-photo):not(.ach-feature) p{color:var(--on-brand-muted)}
+.ach article:not(.has-photo):not(.ach-feature) .meta,.ach article:not(.has-photo):not(.ach-feature) .big{color:#e9cf7a}
+.ach.two article{background:var(--surface-card)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-left:3px solid var(--gold-line)!important}
+.ach.two article p{color:var(--ink-muted)!important}.ach.two article .meta{color:var(--accent-text)!important}
+.ach .big{font-family:var(--font-display);font-size:34px;color:var(--brand-text)}
+.ach .ach-feature img{width:180px;height:180px;border-radius:var(--radius-lg);border:0;box-shadow:none;object-position:center 20%}
+.ach .ach-feature{border-left:3px solid var(--gold-line)}
+.ach .ach-feature::after{display:none}
+@media(max-width:560px){.ach .ach-feature img{width:100%;height:auto;aspect-ratio:4/3}}
+
+/* Quieter details in gold */
+.stats .stat-ring .track{stroke:color-mix(in srgb,var(--gold-line) 22%,transparent)}
+.quote,.person .pq{border-left-color:var(--gold-line)}
+.person .mono{background:var(--brand);color:#f3dfa0;font-family:var(--font-display);font-weight:400;box-shadow:inset 0 0 0 3px #c9a227,inset 0 0 0 5px var(--brand)}
+.ticker b{background:#c9a227;color:#2a0812}
+.ach article::after{display:none!important}
+@media(max-width:700px){.mosaic figure:not(:first-child) figcaption{font-size:0;padding:var(--space-6) var(--space-3) var(--space-3)}.mosaic figure:not(:first-child) figcaption b{font-size:17px}}
+@media(max-width:560px){
+ .ach .has-photo{display:grid;grid-template-columns:96px minmax(0,1fr);column-gap:var(--space-4);align-content:start;padding:var(--space-4)}
+ .ach .has-photo .avatar{grid-row:1 / span 4;width:96px;aspect-ratio:1/1;border-radius:var(--radius-md);margin:0}
+ .ach .has-photo > :not(img){margin-inline:0}
+ .ach .ach-feature img{width:120px;height:120px;aspect-ratio:auto}
+}
