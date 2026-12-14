@@ -1,5 +1,7 @@
 # Dr. D. Y. Patil ACS Junior College: website
 
+**Live site: [dyp-acs-junior-college.netlify.app](https://dyp-acs-junior-college.netlify.app)**
+
 A responsive, accessible website for **Dr. D. Y. Patil Arts, Commerce and Science Junior College, Akurdi, Pune**, built for **Programmers' Arena 2026** with plain HTML, CSS and JavaScript. It uses no frameworks or libraries and works offline.
 
 > This is a student project for a college web-design competition. It is **not** the college's official website. For official information, visit [dypacsjuniorcollege.ac.in](https://www.dypacsjuniorcollege.ac.in/).
@@ -35,7 +37,7 @@ images/         photos used on the site
 
 ## Run it
 
-Open `index.html` in any modern browser, or visit the GitHub Pages link in this repository's About section.
+Visit the live site at **https://dyp-acs-junior-college.netlify.app**, or download this repository and open `index.html` in any modern browser.
 
 ## Content and credits
 
