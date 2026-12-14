@@ -550,5 +550,50 @@ document.getElementById('tStage').addEventListener('keydown', e => { if(e.key ==
 document.getElementById('tStage').tabIndex = 0;
 showStop(0);
 
+// =====================================================================
+// Decorations: heading icons, wave dividers, floating shapes, stat rings
+// (visual only: content stays in the HTML)
+// =====================================================================
+const icons = { // 24px line icons, one per section
+ about:'<path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M2 10l10-6 10 6"/>',
+ streams:'<path d="M2 5h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2zM22 5h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/>',
+ infra:'<path d="M4 21V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16M9 21v-4h6v4M8 7h2M14 7h2M8 11h2M14 11h2"/>',
+ tour:'<circle cx="12" cy="12" r="10"/><path d="M16 8l-2 6-6 2 2-6z"/>',
+ activities:'<path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.3 6.8 19.1l1-5.8L3.5 9.2l5.9-.8z"/>',
+ achieve:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',
+ events:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',
+ gallery:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>',
+ contact:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>'
+};
+for(const [id, path] of Object.entries(icons)){
+ const h2 = document.querySelector(`#${id} h2`);
+ if(h2) h2.insertAdjacentHTML('afterbegin', `<span class="h-ico" aria-hidden="true"><svg viewBox="0 0 24 24">${path}</svg></span>`);
+}
+// Wave dividers: the tinted/maroon bands get curved top and bottom edges
+for(const id of ['streams','activities','events']){
+ const s = document.getElementById(id);
+ s.insertAdjacentHTML('afterbegin','<div class="wave top" aria-hidden="true"></div>');
+ s.insertAdjacentHTML('beforeend','<div class="wave bottom" aria-hidden="true"></div>');
+}
+// Floating shapes: [section, kind, colour, size px, position css, delay s, hide on phones?]
+const shapes = [
+ ['about','ring','brand',90,'top:12%;right:4%',0], ['about','dots','accent',110,'bottom:10%;left:2%',2,1],
+ ['infra','plus','accent',34,'top:14%;right:8%',1], ['infra','disc','brand',160,'bottom:-40px;left:-40px',3,1],
+ ['tour','pill','',140,'top:10%;right:6%;height:22px',1.5,1],
+ ['achieve','ring','accent',70,'top:8%;right:10%',0.5], ['achieve','plus','brand',28,'bottom:14%;left:5%',2.5,1],
+ ['gallery','dots','brand',96,'top:10%;right:3%',1,1], ['contact','ring','brand',120,'bottom:12%;right:5%',2], ['contact','plus','accent',30,'top:16%;left:4%',0.8,1]
+];
+for(const [id, kind, col, size, pos, d, hideSm] of shapes){
+ const el = document.createElement('div');
+ el.className = `shape ${kind} c-${col || 'brand'}${hideSm ? ' hide-sm' : ''}`; el.setAttribute('aria-hidden','true');
+ el.style.cssText = `width:${size}px;height:${size}px;${pos};--d:-${d}s`;
+ document.getElementById(id).appendChild(el);
+}
+// Stat rings: a gradient ring draws around each number when the stats scroll into view
+document.querySelector('.stats').insertAdjacentHTML('afterbegin','<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a1630"/><stop offset="1" stop-color="#0fa3a3"/></linearGradient></defs></svg>');
+document.querySelectorAll('.stats .wrap > div').forEach(d => d.insertAdjacentHTML('afterbegin','<svg class="stat-ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52"/><circle class="arc" cx="60" cy="60" r="52"/></svg>'));
+const ringObs = new IntersectionObserver(items => items.forEach(i => { if(i.isIntersecting){ i.target.querySelectorAll('.stat-ring').forEach((r,k) => setTimeout(() => r.classList.add('drawn'), k*200)); ringObs.unobserve(i.target); } }), {threshold:.4});
+ringObs.observe(document.querySelector('.stats'));
+
 document.getElementById('yr').textContent = new Date().getFullYear();
 }

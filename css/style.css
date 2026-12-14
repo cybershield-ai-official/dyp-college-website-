@@ -413,3 +413,76 @@ footer::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;back
 .as-speak{display:inline-flex;align-items:center;gap:6px;margin-top:var(--space-2);min-height:32px;padding:0 var(--space-3);border:1px solid var(--line-strong);border-radius:var(--radius-pill);background:transparent;color:var(--ink-muted);font:600 13px var(--font-body);cursor:pointer}
 .as-speak:hover,.as-speak.on{border-color:var(--brand-text);color:var(--brand-text)}
 .as-speak svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+
+/* =====================================================================
+   DECORATION LAYER: visual polish only, content untouched.
+   Every animation starts from a hidden state inside its keyframes, so with
+   reduced motion (animations off) everything simply shows in its final state.
+   ===================================================================== */
+
+/* ---------- 1. Hero: words rise in one by one, teal highlight sweeps under "confident leaders" ---------- */
+.h-anim .w{display:inline-block;animation:wordIn .7s var(--ease-out) both;animation-delay:calc(var(--i) * 90ms + 150ms)}
+@keyframes wordIn{from{opacity:0;transform:translateY(.45em);filter:blur(4px)}}
+.h-anim .hl{position:relative;display:inline-block;white-space:nowrap;isolation:isolate}
+.h-anim .hl::after{content:"";position:absolute;left:-.08em;right:-.08em;bottom:.04em;height:.2em;z-index:-1;border-radius:999px;
+ background:linear-gradient(90deg,var(--accent),#5bd1d1);transform-origin:left;animation:sweep .9s var(--ease-out) 1s both}
+@keyframes sweep{from{transform:scaleX(0)}}
+.hero .tag,.hero .txt>p{animation:fadeUp .8s var(--ease-out) both}
+.hero .tag{animation-delay:.05s}.hero .txt>p{animation-delay:.75s}.hero .txt>p+p{animation-delay:.95s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}}
+
+/* ---------- 2. Section headings: icon badge + teal brush-stroke underline ---------- */
+.h-ico{display:inline-grid;place-items:center;width:46px;height:46px;margin-right:var(--space-3);border-radius:var(--radius-md);vertical-align:middle;
+ background:linear-gradient(135deg,var(--brand),color-mix(in srgb,var(--brand) 70%,var(--accent)));color:var(--on-brand);box-shadow:0 8px 18px color-mix(in srgb,var(--brand) 30%,transparent);transform:translateY(-4px)}
+.h-ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#activities .h-ico{background:rgb(255 255 255/.16);box-shadow:none}
+section h2::after{content:"";display:block;width:132px;height:14px;margin-top:var(--space-3);
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 132 14'%3E%3Cpath d='M3 9C35 3 80 2 129 7' fill='none' stroke='%230fa3a3' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M14 12C45 8 85 8 118 11' fill='none' stroke='%230fa3a3' stroke-width='2' stroke-linecap='round' opacity='.55'/%3E%3C/svg%3E") left center/contain no-repeat}
+.as-panel h2::after{content:none}
+
+/* ---------- 3. Cards: lift with a maroon-to-teal gradient border ---------- */
+.fac div,.ach article,.ev,.vm div,.stream{transition:transform var(--dur-base) var(--ease-out),box-shadow var(--dur-base) var(--ease-out)}
+.fac div:hover,.ach article:hover,.ev:hover,.vm div:hover,.stream:hover{border-color:transparent;
+ background:linear-gradient(var(--surface-card),var(--surface-card)) padding-box,linear-gradient(135deg,var(--brand-text),var(--accent)) border-box;
+ transform:translateY(-6px);box-shadow:var(--shadow-lift)}
+
+/* ---------- 4. Wave dividers on the tinted and maroon bands ---------- */
+section > .wrap{position:relative;z-index:1}
+.wave{position:absolute;left:0;right:0;height:52px;background:var(--surface);pointer-events:none;z-index:0;
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 52' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1440V20C1200 52 960 52 720 28C480 4 240 4 0 32Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+         mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 52' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1440V20C1200 52 960 52 720 28C480 4 240 4 0 32Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.wave.top{top:-1px}
+.wave.bottom{bottom:-1px;transform:rotate(180deg)}
+#streams,#events,#activities{padding-block:calc(var(--space-18) + 28px)}
+@media(max-width:600px){.wave{height:28px}#streams,#events,#activities{padding-block:calc(var(--space-12) + 16px)}}
+
+/* ---------- 5. Floating shapes ---------- */
+.shape{position:absolute;z-index:0;pointer-events:none;opacity:.5;animation:floaty 11s ease-in-out infinite alternate;animation-delay:var(--d,0s)}
+.shape.ring{border:3px solid currentColor;border-radius:50%}
+.shape.disc{border-radius:50%;background:currentColor;opacity:.14}
+.shape.dots{background:radial-gradient(currentColor 2px,transparent 2.6px) 0 0/16px 16px}
+.shape.plus::before,.shape.plus::after{content:"";position:absolute;inset:40% 0;background:currentColor;border-radius:4px}
+.shape.plus::after{inset:0 40%}
+.shape.pill{border-radius:999px;background:linear-gradient(90deg,var(--brand-text),var(--accent));opacity:.22}
+.c-brand{color:var(--brand-text)}.c-accent{color:var(--accent)}
+@keyframes floaty{to{transform:translate(10px,-22px) rotate(14deg)}}
+@media(max-width:700px){.shape{display:none}}
+
+/* ---------- 6. Stats: a ring draws around each number ---------- */
+.stats .wrap>div{position:relative;display:grid;justify-items:center}
+.stat-ring{width:clamp(96px,24vw,128px);height:clamp(96px,24vw,128px);transform:rotate(-90deg)}
+.stat-ring circle{fill:none;stroke-width:6}
+.stat-ring .track{stroke:color-mix(in srgb,var(--brand-text) 14%,transparent)}
+.stat-ring .arc{stroke:url(#ringGrad);stroke-linecap:round;stroke-dasharray:327;stroke-dashoffset:327;transition:stroke-dashoffset 1.6s var(--ease-out)}
+.stat-ring.drawn .arc{stroke-dashoffset:0}
+.stats strong{position:absolute;top:0;height:clamp(96px,24vw,128px);display:grid;place-items:center;font-size:clamp(24px,3.4vw,36px)!important}
+.stats span{margin-top:var(--space-3)}
+
+/* ---------- 7. Shimmer on the main buttons ---------- */
+.btn.b1,.btn.send,.as-launch{position:relative;overflow:hidden;isolation:isolate}
+.btn.b1::after,.btn.send::after,.as-launch::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:linear-gradient(115deg,transparent 30%,rgb(255 255 255/.45) 50%,transparent 70%);transform:translateX(-120%);animation:shimmer 4.5s ease-in-out infinite}
+.btn.b1::after{background:linear-gradient(115deg,transparent 30%,color-mix(in srgb,var(--brand) 22%,transparent) 50%,transparent 70%)}
+.btn.send:disabled::after{animation:none}
+@keyframes shimmer{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
