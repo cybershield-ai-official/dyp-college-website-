@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dyp-jr-college-akurdi.netlify.app/sitemap.xml

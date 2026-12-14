@@ -54,7 +54,7 @@ function showEvents(f){
 
 // ----- Render gallery + lightbox -----
 document.getElementById('galList').innerHTML = gallery.map(([src,cap,show,badge,wide],i) => show===false ? '' :
- `<button${wide ? ' class="wide"' : ''} data-i="${i}" aria-label="Open photo: ${cap}"><img src="${src}" alt="${cap}" loading="lazy">${badge ? `<em>${badge}</em>` : ''}<span>${cap.split(':')[0]}</span></button>`).join('');
+ `<button${wide ? ' class="wide"' : ''} data-i="${i}"><img src="${src}" alt="" loading="lazy">${badge ? `<em>${badge}</em>` : ''}<span>${cap.split(':')[0]}</span><span class="sr"> — open photo: ${cap}</span></button>`).join('');
 const lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'), lbCap = document.getElementById('lbCap');
 let cur = 0, lastFocus = null;
 function openLb(i){
@@ -140,18 +140,38 @@ const countObs = new IntersectionObserver(items => items.forEach(i => {
 }), {threshold:.6});
 document.querySelectorAll('[data-count]').forEach(el => countObs.observe(el));
 
-// ----- Enquiry form validation -----
+// ----- Enquiry form: validation + real submission (Netlify Forms) -----
+// Netlify stores submissions in the site dashboard. Anywhere else (a local file, a preview) the
+// request fails and we say so honestly instead of pretending it was sent.
 const $ = id => document.getElementById(id);
-const fname=$('fname'), fphone=$('fphone'), fstream=$('fstream'), e1=$('e1'), e2=$('e2'), e3=$('e3'), ok=$('ok');
-document.getElementById('form').addEventListener('submit', e => {
+const form = $('form'), fname=$('fname'), fphone=$('fphone'), femail=$('femail'), fstream=$('fstream'), fconsent=$('fconsent'), fsend=$('fsend'), ok=$('ok');
+fphone.addEventListener('input', () => { fphone.value = fphone.value.replace(/\D/g,'').slice(0,10); });
+const fieldErr = (input, errId, msg) => { $(errId).textContent = msg; input.setAttribute('aria-invalid', msg ? 'true' : 'false'); return !msg; };
+form.addEventListener('submit', async e => {
  e.preventDefault();
- const name = fname.value.trim(), phone = fphone.value.trim(), stream = fstream.value;
- e1.textContent = name.length < 3 ? 'Please enter the full name.' : '';
- e2.textContent = /^[6-9]\d{9}$/.test(phone) ? '' : 'Enter a valid 10-digit mobile number.';
- e3.textContent = stream ? '' : 'Please choose a stream.';
- if(e1.textContent || e2.textContent || e3.textContent) return;
- ok.textContent = `Thank you, ${name}! Your ${stream} enquiry is ready. (Demo only — nothing is sent; connect a backend to submit it.)`;
- ok.style.display = 'block'; e.target.reset();
+ const name = fname.value.trim(), email = femail.value.trim();
+ const checks = [
+  [fname, fieldErr(fname,'e1', name.length < 3 ? 'Please enter the full name.' : '')],
+  [fphone, fieldErr(fphone,'e2', /^[6-9]\d{9}$/.test(fphone.value) ? '' : 'Enter a valid 10-digit mobile number starting with 6, 7, 8 or 9.')],
+  [femail, fieldErr(femail,'e4', !email || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) ? '' : 'Enter a valid email address, or leave it empty.')],
+  [fstream, fieldErr(fstream,'e3', fstream.value ? '' : 'Please choose a stream.')],
+  [fconsent, fieldErr(fconsent,'e5', fconsent.checked ? '' : 'Please tick the box so the office can contact you.')]
+ ];
+ const firstBad = checks.find(([, good]) => !good);
+ if(firstBad){ firstBad[0].focus(); return; }
+ if(form.elements['bot-field'].value) return; // spam bot filled the hidden field
+ fsend.disabled = true; fsend.textContent = 'Sending…'; ok.className = 'ok'; ok.style.display = 'none';
+ try{
+  const res = await fetch('/', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:new URLSearchParams(new FormData(form)).toString()});
+  if(!res.ok) throw new Error('HTTP ' + res.status);
+  ok.textContent = `Thank you, ${name}! Your ${fstream.value} enquiry has been sent. The college office will contact you on ${fphone.value}.`;
+  form.reset();
+ }catch(err){
+  ok.className = 'ok fail';
+  ok.innerHTML = 'Sorry, your enquiry could not be sent right now. Please call <a href="tel:+912027658165">+91-20-27658165</a> or email <a href="mailto:info@dypacsjuniorcollege.ac.in">info@dypacsjuniorcollege.ac.in</a>.';
+ }finally{
+  ok.style.display = 'block'; fsend.disabled = false; fsend.textContent = 'Send enquiry';
+ }
 });
 
 // ----- Dark mode button: follows the device setting until the visitor chooses, then remembers -----
@@ -556,6 +576,7 @@ showStop(0);
 // =====================================================================
 const icons = { // 24px line icons, one per section
  about:'<path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M2 10l10-6 10 6"/>',
+ faculty:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/>',
  streams:'<path d="M2 5h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2zM22 5h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/>',
  infra:'<path d="M4 21V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16M9 21v-4h6v4M8 7h2M14 7h2M8 11h2M14 11h2"/>',
  tour:'<circle cx="12" cy="12" r="10"/><path d="M16 8l-2 6-6 2 2-6z"/>',
@@ -594,6 +615,27 @@ document.querySelector('.stats').insertAdjacentHTML('afterbegin','<svg width="0"
 document.querySelectorAll('.stats .wrap > div').forEach(d => d.insertAdjacentHTML('afterbegin','<svg class="stat-ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52"/><circle class="arc" cx="60" cy="60" r="52"/></svg>'));
 const ringObs = new IntersectionObserver(items => items.forEach(i => { if(i.isIntersecting){ i.target.querySelectorAll('.stat-ring').forEach((r,k) => setTimeout(() => r.classList.add('drawn'), k*200)); ringObs.unobserve(i.target); } }), {threshold:.4});
 ringObs.observe(document.querySelector('.stats'));
+
+// ----- Leadership & faculty directory -----
+// Add verified entries only: {name, role, dept, qual, photo}. Nothing here is invented.
+const faculty = [
+ {name:'Dr. H. D. Biradar', role:'Principal', dept:'', qual:'', quote:'We commit ourselves for the overall development of the students.'}
+];
+const initials = n => n.replace(/^(Dr|Prof|Mr|Mrs|Ms)\.?\s+/,'').split(/\s+/).filter(w => /^[A-Z]/.test(w)).map(w => w[0]).slice(0,2).join('');
+document.getElementById('facDir').innerHTML = faculty.map(f => `<article class="person">
+ ${f.photo ? `<img src="${f.photo}" alt="${f.name}" width="88" height="88" loading="lazy">` : `<span class="mono" aria-hidden="true">${initials(f.name)}</span>`}
+ <div><h3>${f.name}</h3><p class="meta">${[f.role, f.dept].filter(Boolean).join(' · ')}</p>${f.qual ? `<p>${f.qual}</p>` : ''}${f.quote ? `<p class="pq">“${f.quote}”</p>` : ''}</div>
+</article>`).join('') + `<article class="person team"><strong>13+</strong><div><h3>Faculty members</h3><p>Teachers across Arts, Commerce and Science, with guidance for board exams, JEE, NEET, MHT-CET, CA Foundation and CUET. Individual teacher profiles will be added here once confirmed by the college office.</p></div></article>`;
+
+// ----- Virtual tour: full-screen mode -----
+const tStageEl = document.getElementById('tStage'), tFull = document.getElementById('tFull'), tourBox = tStageEl.closest('.tour');
+if(!document.fullscreenEnabled && !document.webkitFullscreenEnabled){ tFull.hidden = true; }
+tFull.addEventListener('click', () => {
+ if(document.fullscreenElement || document.webkitFullscreenElement){ (document.exitFullscreen || document.webkitExitFullscreen).call(document); }
+ else { (tourBox.requestFullscreen || tourBox.webkitRequestFullscreen).call(tourBox); }
+});
+const fsChange = () => { const on = !!(document.fullscreenElement || document.webkitFullscreenElement); tFull.setAttribute('aria-pressed', on); tFull.querySelector('span').textContent = on ? 'Exit full screen' : 'Full screen'; };
+document.addEventListener('fullscreenchange', fsChange); document.addEventListener('webkitfullscreenchange', fsChange);
 
 document.getElementById('yr').textContent = new Date().getFullYear();
 }

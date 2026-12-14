@@ -44,3 +44,15 @@ Visit the live site at **https://dyp-jr-college-akurdi.netlify.app**, or downloa
 - **Information:** facts, subjects, achievements and admission details are taken from the college's official website.
 - **Photos:** photos belong to the college and the people pictured. They are used here only for this student project.
 - **Yoga Day picture:** an original illustration made for this project.
+
+
+## Audit update (December 2026)
+- Statistics show real numbers in the HTML (no count-up from 0)
+- New "Leadership & faculty" section that shows only verified people (add more in `js/script.js`)
+- Achievements now show the organisation and year where known
+- "Admissions 2027–28 at a glance" panel (eligibility, fees, intake, dates)
+- The enquiry form sends to Netlify Forms, with a spam trap, a consent checkbox, a privacy note, an optional email field, required-field marks and a loading state. It only says "sent" when the server accepts the enquiry
+- Full-screen mode for the virtual campus tour
+- Accessibility: `<main>` landmark, labelled chat button, gallery button names, larger touch targets (axe-core: 0 violations)
+- SEO: canonical URL, Open Graph URL and image, structured data (schema.org), `robots.txt`, `sitemap.xml`
+- See `VERIFY.md` for everything the college office needs to confirm

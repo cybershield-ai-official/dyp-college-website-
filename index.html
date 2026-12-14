@@ -3,23 +3,30 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dr. D. Y. Patil ACS Junior College</title>
+<title>Dr. D. Y. Patil ACS Junior College, Akurdi | Arts, Commerce &amp; Science</title>
 <meta name="description" content="Dr. D. Y. Patil Arts, Commerce and Science Junior College, Akurdi, Pune: Arts, Commerce and Science streams under the Maharashtra State Board, campus facilities, events and admissions enquiry.">
 <meta name="theme-color" content="#7a1630">
 <meta property="og:title" content="Dr. D. Y. Patil ACS Junior College, Akurdi">
 <meta property="og:description" content="Arts, Commerce and Science junior college in Akurdi, Pune. Explore the campus, events and admissions.">
-<meta property="og:image" content="images/campus.jpg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dyp-jr-college-akurdi.netlify.app/">
+<meta property="og:image" content="https://dyp-jr-college-akurdi.netlify.app/images/campus.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://dyp-jr-college-akurdi.netlify.app/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HighSchool","name":"Dr. D. Y. Patil Arts, Commerce and Science Junior College","alternateName":"DYP ACS Junior College, Akurdi","url":"https://dyp-jr-college-akurdi.netlify.app/","sameAs":["https://www.dypacsjuniorcollege.ac.in/","https://www.instagram.com/dypjuniorcollegeofficial/"],"telephone":"+91-20-27658165","email":"info@dypacsjuniorcollege.ac.in","foundingDate":"2018","image":"https://dyp-jr-college-akurdi.netlify.app/images/campus.jpg","address":{"@type":"PostalAddress","streetAddress":"Near Akurdi Railway Station, Sector-29, Pradhikaran, Akurdi","addressLocality":"Pune","addressRegion":"Maharashtra","postalCode":"411044","addressCountry":"IN"}}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237a1630'/%3E%3Ctext x='32' y='41' font-family='Arial,sans-serif' font-size='24' font-weight='800' fill='white' text-anchor='middle'%3EDYP%3C/text%3E%3C/svg%3E">
 <meta name="claude:search" content="A practice college website for Dr. D. Y. Patil Arts, Commerce and Science Junior College, Akurdi, built with plain HTML, CSS and JavaScript. Visitors browse streams, infrastructure, facilities, activities, achievements, events and admissions, and send an enquiry. Maroon and white design with a campus photo hero, animated counters, filterable photo event cards, a "Which stream suits me?" quiz, a campus photo gallery with a lightbox viewer, a dark mode button, a virtual campus tour, a subject combination builder, an offline admission assistant chat with read-aloud that guides students through eligibility, stream choice, documents and applying, and a mobile menu, covering the Arts, Commerce and Science streams.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="images/campus.jpg" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-<a class="skip" href="#home">Skip to main content</a>
+<a class="skip" href="#main">Skip to main content</a>
 <!-- ===== Notice ticker ===== -->
-<div class="ticker"><b>Notice</b><div>Admissions for 2027–28 (Arts, Commerce &amp; Science): send an enquiry today &nbsp;•&nbsp; Programmers' Arena 2026 on 15 December, 9:00 AM onwards</div></div>
+<aside class="ticker" aria-label="Notice"><b>Notice</b><div>Admissions for 2027–28 (Arts, Commerce &amp; Science): send an enquiry today &nbsp;•&nbsp; Programmers' Arena 2026 on 15 December, 9:00 AM onwards</div></aside>
 
 <!-- ===== Header & navigation ===== -->
 <header id="top">
@@ -38,6 +45,7 @@
  </div>
 </header>
 
+<main id="main">
 <!-- ===== Hero: real campus photo with a maroon tint so text stays readable ===== -->
 <section class="hero" id="home">
  <div class="wrap">
@@ -54,8 +62,8 @@
 <div class="stats">
  <div class="wrap">
   <div><strong>2018</strong><span>Year established</span></div>
-  <div><strong data-count="3">0</strong><span>Streams: Arts, Commerce &amp; Science</span></div>
-  <div><strong data-count="13" data-plus>0</strong><span>Faculty members</span></div>
+  <div><strong>3</strong><span>Streams: Arts, Commerce &amp; Science</span></div>
+  <div><strong>13+</strong><span>Faculty members</span></div>
  </div>
 </div>
 
@@ -66,12 +74,20 @@
    <h2>About our college</h2>
    <p>Located near Akurdi Railway Station in Pradhikaran, Pune, Dr. D. Y. Patil Arts, Commerce and Science Junior College offers Class 11 and 12 education under the Maharashtra State Board. We combine strong academics with sports, culture and technology so that every student finds the path that suits them.</p>
    <p>Our teachers guide students through board exams, competitive-exam preparation and the skills they will need in college and careers.</p>
-   <p class="quote">“We commit ourselves for the overall development of the students.” — Dr. H. D. Biradar, Principal</p>
   </div>
   <div class="vm reveal">
    <div><h3>Our vision</h3><p>To bring out the hidden qualities and skills of every student so they can lead confident, meaningful lives.</p></div>
    <div><h3>Our mission</h3><p>To provide quality, value-based education in a caring environment that builds knowledge, character and confidence.</p></div>
   </div>
+ </div>
+</section>
+
+<!-- ===== Leadership & faculty (renders verified entries from js; never invents profiles) ===== -->
+<section id="faculty">
+ <div class="wrap">
+  <h2>Leadership &amp; faculty</h2>
+  <p class="lead">Experienced teachers across Arts, Commerce and Science guide every student through board exams and beyond.</p>
+  <div class="fac-dir reveal" id="facDir"></div>
  </div>
 </section>
 
@@ -147,6 +163,7 @@
      <button type="button" class="btn send" id="tPlay" aria-pressed="false">▶ Auto tour</button>
      <button type="button" class="btn ghost" id="tNext" aria-label="Next stop">Next ›</button>
     </div>
+    <button type="button" class="t-full" id="tFull" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full screen</span></button>
    </div>
   </div>
  </div>
@@ -180,18 +197,18 @@
   <p class="lead">Proud moments from our students and faculty.</p>
   <h3 class="achhead">College recognition</h3>
   <div class="ach two reveal">
-   <article><div class="big">Top</div><h3>Top State Board College</h3><p>DYP Junior College recognised as a top State Board college.</p></article>
-   <article><div class="big">Award</div><h3>NESCO Award</h3><p>Presented to the college at the World of Education Expo 2023.</p></article>
+   <article><p class="meta">College recognition</p><h3>Top State Board College</h3><p>DYP Junior College recognised as a top State Board college.</p></article>
+   <article><p class="meta">World of Education Expo · 2023</p><h3>NESCO Award</h3><p>Presented to the college at the World of Education Expo 2023.</p></article>
   </div>
   <h3 class="achhead">Student achievements</h3>
   <div class="ach reveal">
-   <article class="ach-feature"><img src="images/vishwas-dhonde.jpg" alt="Vishwas Dhonde" width="120" height="120" loading="lazy"><div><div class="big">Top 1%</div><h3>Vishwas Dhonde: INSPIRE scholarship</h3><p>Declared eligible by the HSC board for the Scholarship for Higher Education (SHE) under INSPIRE, for performing within the top 1% of the board at Class XII in the March 2020 examination.</p></div></article>
-   <article class="has-photo"><img class="avatar" src="images/gauri-mahajan.jpg" alt="Gauri Mahajan" width="80" height="80" loading="lazy"><div class="big">Gold</div><h3>Gauri Mahajan</h3><p>National-level yoga gold medal, 2023–24. International yoga player.</p></article>
-   <article><div class="big">Gold</div><h3>Radhesh &amp; Shailesh Pardeshi</h3><p>National medalists in rifle shooting, including a gold at a national-level air rifle competition.</p></article>
-   <article class="has-photo"><img class="avatar" src="images/ashwin-joshi.jpg" alt="Ashwin Joshi" width="80" height="80" loading="lazy"><div class="big">Intl.</div><h3>Ashwin Joshi</h3><p>International karate player.</p></article>
-   <article class="has-photo"><img class="avatar" src="images/sakshi-jadhav.jpg" alt="Sakshi Jadhav" width="80" height="80" loading="lazy"><div class="big">Gold</div><h3>Sakshi Jadhav</h3><p>Gold medal in karate at the Golden Belt Karate Championship, organised by the Shotokan Karate-Do Sports Association.</p></article>
-   <article class="has-photo"><img class="avatar" src="images/yash-ingulkar.jpg" alt="Yash Ingulkar" width="80" height="80" loading="lazy"><div class="big">1st</div><h3>Yash Ingulkar</h3><p>First prize in dance.</p></article>
-   <article class="has-photo"><img class="avatar" src="images/mrunal-bhosale.jpg" alt="Mrunal Bhosale in an orange helmet on his mountain bike" width="80" height="80" loading="lazy"><div class="big">MTB</div><h3>Mrunal Bhosale</h3><p>Mountain-bike (MTB) freestyle athlete.</p></article>
+   <article class="ach-feature"><img src="images/vishwas-dhonde.jpg" alt="Vishwas Dhonde" width="120" height="120" loading="lazy"><div><div class="big">Top 1%</div><h3>Vishwas Dhonde: INSPIRE scholarship</h3><p class="meta">HSC Board · INSPIRE (SHE) · March 2020</p><p>Declared eligible by the HSC board for the Scholarship for Higher Education (SHE) under INSPIRE, for performing within the top 1% of the board at Class XII in the March 2020 examination.</p></div></article>
+   <article class="has-photo"><img class="avatar" src="images/gauri-mahajan.jpg" alt="Gauri Mahajan" width="80" height="80" loading="lazy"><div class="big">Gold</div><h3>Gauri Mahajan</h3><p class="meta">Yoga · National level · 2023–24</p><p>National-level yoga gold medal, 2023–24. International yoga player.</p></article>
+   <article><div class="big">Gold</div><h3>Radhesh &amp; Shailesh Pardeshi</h3><p class="meta">Rifle shooting · National level</p><p>National medalists in rifle shooting, including a gold at a national-level air rifle competition.</p></article>
+   <article class="has-photo"><img class="avatar" src="images/ashwin-joshi.jpg" alt="Ashwin Joshi" width="80" height="80" loading="lazy"><div class="big">Intl.</div><h3>Ashwin Joshi</h3><p class="meta">Karate · International level</p><p>International karate player.</p></article>
+   <article class="has-photo"><img class="avatar" src="images/sakshi-jadhav.jpg" alt="Sakshi Jadhav" width="80" height="80" loading="lazy"><div class="big">Gold</div><h3>Sakshi Jadhav</h3><p class="meta">Karate · Golden Belt Championship</p><p>Gold medal in karate at the Golden Belt Karate Championship, organised by the Shotokan Karate-Do Sports Association.</p></article>
+   <article class="has-photo"><img class="avatar" src="images/yash-ingulkar.jpg" alt="Yash Ingulkar" width="80" height="80" loading="lazy"><div class="big">1st</div><h3>Yash Ingulkar</h3><p class="meta">Dance</p><p>First prize in dance.</p></article>
+   <article class="has-photo"><img class="avatar" src="images/mrunal-bhosale.jpg" alt="Mrunal Bhosale in an orange helmet on his mountain bike" width="80" height="80" loading="lazy"><div class="big">MTB</div><h3>Mrunal Bhosale</h3><p class="meta">Mountain biking (MTB freestyle)</p><p>Mountain-bike (MTB) freestyle athlete.</p></article>
   </div>
   <p class="achfoot">Our Principal and Vice Principal have also been honoured with awards. <a href="https://www.dypacsjuniorcollege.ac.in/studentsfaculty-achievements" target="_blank" rel="noopener">See all achievements on the college website ↗</a></p>
  </div>
@@ -234,17 +251,35 @@
    <p><b>Phone</b><a href="tel:+912027658165">+91-20-27658165</a></p>
    <p><b>Email</b><a href="mailto:info@dypacsjuniorcollege.ac.in">info@dypacsjuniorcollege.ac.in</a></p>
    <p><b>Instagram</b><a href="https://www.instagram.com/dypjuniorcollegeofficial/" target="_blank" rel="noopener">@dypjuniorcollegeofficial ↗</a></p>
+   <div class="glance">
+    <h3>Admissions 2027–28 at a glance</h3>
+    <dl>
+     <div><dt>Eligibility</dt><dd>10th passed (SSC, CBSE, ICSE or an equivalent board). Std XI admission is through the centralised admission process, on merit and seat availability.</dd></div>
+     <div><dt>Fees</dt><dd>₹32,200 per year is listed on the college website. Please confirm the fee for your stream with the office.</dd></div>
+     <div><dt>Intake</dt><dd>Total intake of 80 listed on the college website.</dd></div>
+     <div><dt>Important dates</dt><dd>Not announced yet. Call the office or follow the college's Instagram for updates.</dd></div>
+    </dl>
+    <p><a class="btn send small" href="https://dypjrc.edunexttechnologies.com/mvc/std/DynamicEnquiryForm" target="_blank" rel="noopener">Official enquiry form ↗</a></p>
+   </div>
   </div>
-  <form id="form" novalidate>
-   <label>Student name<input id="fname" autocomplete="name"><span class="err" id="e1"></span></label>
-   <label>Mobile number<input id="fphone" inputmode="numeric" maxlength="10"><span class="err" id="e2"></span></label>
-   <label>Stream<select id="fstream"><option value="">Choose a stream</option><option>Arts</option><option>Commerce</option><option>Science</option></select><span class="err" id="e3"></span></label>
-   <label>Message<textarea id="fmsg" rows="3" placeholder="Any questions?"></textarea></label>
-   <button class="btn send" type="submit">Send enquiry</button>
-   <div class="ok" id="ok"></div>
+  <form id="form" name="admission-enquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate aria-describedby="formNote">
+   <input type="hidden" name="form-name" value="admission-enquiry">
+   <p class="hp" aria-hidden="true"><label>Leave this empty<input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+   <p class="form-note" id="formNote">Fields marked <span class="req" aria-hidden="true">*</span> are required.</p>
+   <label><span class="lbl">Student name <span class="req" aria-hidden="true">*</span></span><input id="fname" name="name" autocomplete="name" required aria-describedby="e1"><span class="err" id="e1"></span></label>
+   <label><span class="lbl">Mobile number <span class="req" aria-hidden="true">*</span></span><input id="fphone" name="mobile" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national" required aria-describedby="e2"><span class="err" id="e2"></span></label>
+   <label><span class="lbl">Email (optional)</span><input id="femail" name="email" type="email" autocomplete="email" aria-describedby="e4"><span class="err" id="e4"></span></label>
+   <label><span class="lbl">Stream <span class="req" aria-hidden="true">*</span></span><select id="fstream" name="stream" required aria-describedby="e3"><option value="">Choose a stream</option><option>Arts</option><option>Commerce</option><option>Science</option></select><span class="err" id="e3"></span></label>
+   <label><span class="lbl">Message</span><textarea id="fmsg" name="message" rows="3" placeholder="Any questions?"></textarea></label>
+   <label class="consent"><input type="checkbox" id="fconsent" name="consent" value="yes" required aria-describedby="e5"><span>I agree that the college office may contact me about this admission enquiry. <span class="req" aria-hidden="true">*</span></span></label>
+   <span class="err" id="e5"></span>
+   <p class="privacy">Your details are used only to reply to this enquiry and are not shared with anyone else.</p>
+   <button class="btn send" type="submit" id="fsend">Send enquiry</button>
+   <div class="ok" id="ok" role="status" aria-live="polite"></div>
   </form>
  </div>
 </section>
+</main>
 
 <!-- ===== Footer ===== -->
 <footer>
@@ -257,10 +292,10 @@
   <p class="copy">© <span id="yr"></span> Dr. D. Y. Patil ACS Junior College · Practice design for Programmers' Arena 2026</p>
  </div>
 </footer>
-<button class="totop" id="totop" aria-label="Back to top">↑</button>
+<button class="totop" id="totop" aria-label="Back to top"><span aria-hidden="true">↑</span></button>
 
 <!-- ===== Admission Assistant (chat) ===== -->
-<button class="as-launch" id="asLaunch" aria-haspopup="dialog" aria-controls="asPanel" aria-expanded="false">
+<button class="as-launch" id="asLaunch" aria-label="Admission help" aria-haspopup="dialog" aria-controls="asPanel" aria-expanded="false">
  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>
  <span>Admission help</span>
 </button>
